@@ -18,11 +18,11 @@ description: Монтажёр Vadim Pro AI — превращает сырое �
 | ffmpeg | `ffmpeg -version` | macOS: `brew install ffmpeg`; Windows: `winget install ffmpeg` |
 | Python 3 + библиотеки | `python3 -c "import faster_whisper"` | `pip install faster-whisper soundfile numpy` |
 | Шрифт Montserrat | — | `loadFont()` из `@remotion/google-fonts/Montserrat` |
-| Вырезка человека | только macOS (Apple Vision) + `xcode-select --install` | на Windows бесплатного проверенного способа в скилле нет: честно сказать автору и предложить эффект без вырезки (планета или фон плашкой рядом с человеком) |
+| Вырезка человека | Mac: `scripts/cutout.sh` (Apple Vision, край чище). Windows: `scripts/cutout.py` (MediaPipe от Google, бесплатно, на своём компьютере) | Mac: `xcode-select --install`; Windows: `pip install mediapipe` (ещё ~16 МБ модели скачается при первом запуске, предупредить автора) |
 | Текстура Земли | `public/earth.jpg` | NASA Blue Marble, общественное достояние: `https://upload.wikimedia.org/wikipedia/commons/4/4d/Whole_world_-_land_and_oceans.jpg` (8192×4096, ~6 МБ; скачать с разрешения автора в `входящие/`), уменьшить: `ffmpeg -i Whole_world_-_land_and_oceans.jpg -vf scale=2048:1024 public/earth.jpg` |
 | Музыка | `public/music-a.wav`, `music-b.wav` | свои треки автора из `входящие/`; бесплатно и без претензий по правам: YouTube Audio Library (studio.youtube.com → Фонотека), Pixabay Music (pixabay.com/music); платно: `scripts/music_gen.py`. Популярные песни не брать: Instagram и YouTube глушат звук или блокируют ролик из-за авторских прав — сказать автору |
 | Звуки (whoosh, click, pop) | `public/sfx/*.wav` | бесплатно: Pixabay (pixabay.com/sound-effects) или Mixkit (mixkit.co/free-sound-effects). Автор скачивает 4–6 коротких звуков в `входящие/`, ты копируешь в `public/sfx/`. Нет звуков — эффекты без звука, не выдумывать файлы |
-| Windows | — | скрипты на Python и Node должны работать; `.sh` запускать через Git Bash (ставится с Git for Windows). Вырезки человека нет (Apple Vision). На Windows скилл не проверяли — сказать автору честно |
+| Windows | — | скрипты на Python и Node должны работать; `.sh` запускать через Git Bash (ставится с Git for Windows). Вместо `python3` писать `python`, перед скриптами включить `PYTHONUTF8=1`, иначе русские буквы в выводе ломаются. На Windows скилл целиком не проверяли: сказать автору честно, при ошибке чинить вместе |
 
 Лицензия Remotion: бесплатно для частных лиц и компаний до 3 человек; компании больше — платная лицензия Remotion (remotion.dev/license). Сказать автору один раз в начале.
 
@@ -58,7 +58,7 @@ description: Монтажёр Vadim Pro AI — превращает сырое �
    - Шумы и «бубнёж»: Adobe Podcast Enhance (podcast.adobe.com/enhance; автор загружает сам и отдаёт файл).
    - Дубли звучат по-разному: `python3 scripts/match_takes.py голос.wav голос-ровный.wav <секунды склеек>`.
    - Лишнее слово вырезать прыжком времени + наезд камеры 9 % на стыке (`references/РЕЦЕПТЫ.md`, «Прыжок»).
-4. **Вырезка человека** (новый фон, планета, город — нужна всегда, иначе за планетой не будет человека): вертикаль — `scripts/cutout.sh public/исходник.mp4 1080 1920 public`; полоса формата CLAUDE/ИСХОДНИК — `... 1080 608 ...`. Видео приводится к 30 кадрам/с. В Remotion: `<OffthreadVideo src={...} transparent />`.
+4. **Вырезка человека** (новый фон, планета, город — нужна всегда, иначе за планетой не будет человека): вертикаль — `scripts/cutout.sh public/исходник.mp4 1080 1920 public`; полоса формата CLAUDE/ИСХОДНИК — `... 1080 608 ...`. На Windows те же параметры: `python scripts/cutout.py public/исходник.mp4 1080 1920 public`, результат тот же `person.webm`. Он может прихватить мебель вплотную к рукам: посмотреть кадры с жестами, посоветовать ровный фон; если человек держит товар или микрофон, добавить `--things`. Видео приводится к 30 кадрам/с. В Remotion: `<OffthreadVideo src={...} transparent />`.
 5. **Эффекты по командам.** Всё готово в шаблонах, параметры — секунды из words.tsv и что показать:
    - подписи — `Captions.tsx` (замерить лицо и задать `FACE_L/FACE_R`);
    - 3D-планета с меткой города — `Globe.tsx` (времена от `GLOBE_CFG.A`, город `CITY`, подпись `LABEL`/`CITY_NAME`);

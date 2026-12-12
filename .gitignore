@@ -1,2 +1,4 @@
 __pycache__/
 scripts/person_matte
+scripts/*.tflite
+scripts/*.part

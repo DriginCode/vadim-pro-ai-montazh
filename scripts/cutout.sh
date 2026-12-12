@@ -1,5 +1,5 @@
 #!/bin/bash
-# Вырезка человека из фона → прозрачное видео person.webm. Только macOS (Apple Vision, бесплатно, без интернета).
+# Вырезка человека из фона → прозрачное видео person.webm. Только macOS (Apple Vision, бесплатно, без интернета). На Windows — cutout.py.
 # Запуск: scripts/cutout.sh <видео.mp4> <ширина> <высота> [папка_выхода=.]
 # Ширина×высота = размер, в котором человек нужен в ролике (видео приводится к нему). Нужны Xcode Command Line Tools (xcode-select --install).
 # Делает: matte.mp4 (ч/б маска) и person.webm (VP9 с альфой). В Remotion: <OffthreadVideo src=... transparent />
