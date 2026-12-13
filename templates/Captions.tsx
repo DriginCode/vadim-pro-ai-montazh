@@ -10,6 +10,7 @@ export type Cap = {a: number; b: number; text: string; x: number; y: number; siz
 export const CAP_CFG = {
   FPS: 30, FW: 1080,              // ширина кадра, где живут подписи
   FACE_L: 440, FACE_R: 660,       // лицо по x: левые подписи кончаются до FACE_L, правые начинаются от FACE_R (замерить по кадру!)
+  SAFE_L: 80, SAFE_R: 920,        // безопасная зона: Instagram срезает бока, справа внизу кнопки
   FONT: "'Montserrat', sans-serif", ACCENT: "#F2A27F",
 };
 
@@ -27,14 +28,14 @@ const textW = (t: string, size: number) => {
 };
 
 export const CapView: React.FC<{c: Cap; T: number}> = ({c, T}) => {
-  const {FW, FACE_L, FACE_R, FONT, ACCENT} = CAP_CFG;
+  const {FW, FACE_L, FACE_R, SAFE_L, SAFE_R, FONT, ACCENT} = CAP_CFG;
   const k = pop(T, c.a), o = on(T, c.a, c.b);
   const size = c.size ?? 50, al = c.align ?? "left", lines = c.text.split("\n");
   const fs = (ln: string) => (c.accent && ln.includes(c.accent) ? size * 1.18 : size * 0.78);
-  const room = (al === "center" ? FW - 180 : c.x > FW / 2 ? FW - 56 - Math.max(c.x, FACE_R) : FACE_L - c.x) - 36;
+  const room = (al === "center" ? 2 * Math.min(c.x - SAFE_L, SAFE_R - c.x) : c.x > FW / 2 ? SAFE_R - Math.max(c.x, FACE_R) : FACE_L - Math.max(c.x, SAFE_L)) - 36;
   const fit = Math.min(1, room / Math.max(...lines.map((ln) => textW(ln, fs(ln)))));
   // правая подпись никогда не начинается левее FACE_R, левая — не правее FACE_L (лицо закрывать нельзя)
-  const x = al === "center" ? c.x : c.x > FW / 2 ? Math.max(c.x, FACE_R) : c.x;
+  const x = al === "center" ? c.x : c.x > FW / 2 ? Math.max(c.x, FACE_R) : Math.max(c.x, SAFE_L);
   const anchor: React.CSSProperties = al === "center" ? {left: x, transform: "translateX(-50%)"} : {left: x};
   return (
     <div style={{position: "absolute", top: c.y, ...anchor}}>

@@ -24,8 +24,8 @@ GLOBE_CFG.FW = W; GLOBE_CFG.FH = H; GLOBE_CFG.A = 3.0;      // «покажи п
 const GLOBE_END = 11.0;                                      // планета уходит: метка встаёт в T_REVEAL() ≈ A+4,5 с, держать её ≥ 2,5 с
 
 const CAPS: Cap[] = [
-  {a: 2.9, b: 4.5, text: "покажи\nпланету", x: 60, y: 1250, accent: "планету"},
-  {a: 11.9, b: 13.5, text: "смени\nМУЗЫКУ", x: 60, y: 1250, accent: "МУЗЫКУ"},
+  {a: 2.9, b: 4.5, text: "покажи\nпланету", x: 80, y: 1250, accent: "планету"},
+  {a: 11.9, b: 13.5, text: "смени\nМУЗЫКУ", x: 80, y: 1250, accent: "МУЗЫКУ"},
 ];
 
 export const Montazh: React.FC = () => {

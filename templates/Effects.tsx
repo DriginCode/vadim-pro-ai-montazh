@@ -140,7 +140,7 @@ export const SplitHalf: React.FC<{
         {mode === "comic" && <div style={{position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(0,0,0,0.35) 1.6px, transparent 1.7px)", backgroundSize: "9px 9px", mixBlendMode: "multiply"}} />}
         {mode === "image" && image && <Img src={staticFile(image)} style={{position: "absolute", inset: 0, width: half, height: H, objectFit: "cover"}} />}
         {mode === "list" && (
-          <div style={{position: "absolute", left: 40, right: 30, top: H * 0.22}}>
+          <div style={{position: "absolute", left: 80, right: 30, top: H * 0.22}}>
             {title && <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 52, color: YELLOW, lineHeight: 1.05, marginBottom: 34}}>{title}</div>}
             {items.map((it, i) => {
               const p = pop(T, it.at, 13);
@@ -164,7 +164,7 @@ export const SplitHalf: React.FC<{
 // up — секунда слова «ярче», down — секунда слова «темнее». lightFilter(T, up, down) поставить в style.filter видео.
 export const lightLevel = (T: number, up: number, down: number) => 0.22 * sm(T, up, up + 0.6) - 0.5 * sm(T, down, down + 0.7);
 export const lightFilter = (T: number, up: number, down: number) => `brightness(${1 + lightLevel(T, up, down)})`;
-export const LightPanel: React.FC<{T: number; a: number; b: number; up: number; down: number; x?: number; y?: number}> = ({T, a, b, up, down, x = 640, y = 260}) => {
+export const LightPanel: React.FC<{T: number; a: number; b: number; up: number; down: number; x?: number; y?: number}> = ({T, a, b, up, down, x = 540, y = 300}) => {
   if (T < a || T > b + 0.2) return null;
   const k = pop(T, a, 13), o = on(T, a, b, 0.1, 0.25);
   const lv = lightLevel(T, up, down);
@@ -185,7 +185,7 @@ export const LightPanel: React.FC<{T: number; a: number; b: number; up: number; 
 
 // ---------------------------------------------------------------- Player
 // swap — секунда слова «музыку» (то же число, что swapSec у MusicSwap минус HEAD).
-export const Player: React.FC<{T: number; a: number; b: number; swap: number; titleA: string; titleB: string; x?: number; y?: number}> = ({T, a, b, swap, titleA, titleB, x = 60, y = 220}) => {
+export const Player: React.FC<{T: number; a: number; b: number; swap: number; titleA: string; titleB: string; x?: number; y?: number}> = ({T, a, b, swap, titleA, titleB, x = 80, y = 300}) => {
   if (T < a || T > b + 0.2) return null;
   const k = pop(T, a, 13), o = on(T, a, b, 0.1, 0.2);
   const sw = sm(T, swap - 0.05, swap + 0.35);
@@ -212,11 +212,11 @@ export const Player: React.FC<{T: number; a: number; b: number; swap: number; ti
 // items: имя на карточке, файл в public/ (необязательно), секунда. Звуки брать бесплатные: pixabay.com/sound-effects.
 export type Sfx = {name: string; file?: string; at: number; color?: string};
 const SFX_COLORS = ["#5b8cff", GREEN, YELLOW, "#ff7ac6", "#ff5d5d", ACCENT];
-export const SfxPanel: React.FC<{T: number; a: number; b: number; items: Sfx[]; y?: number}> = ({T, a, b, items, y = 1180}) => {
+export const SfxPanel: React.FC<{T: number; a: number; b: number; items: Sfx[]; y?: number}> = ({T, a, b, items, y = 1090}) => {
   if (T < a || T > b + 0.2) return null;
   const o = on(T, a, b, 0.12, 0.25), k = pop(T, a, 14), head = lin(T, a + 0.1, b);
   return (
-    <div style={{position: "absolute", left: 50, right: 50, top: y, height: 300, opacity: o, transform: `perspective(1000px) rotateX(${18 + (1 - k) * 50}deg)`,
+    <div style={{position: "absolute", left: 80, right: 240, top: y, height: 300, opacity: o, transform: `perspective(1000px) rotateX(${18 + (1 - k) * 50}deg)`,
       transformOrigin: "50% 100%", ...panel, padding: "18px 22px"}}>
       <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 24, color: "rgba(255,255,255,0.6)", letterSpacing: 2}}>ЗВУКИ</div>
       <div style={{position: "relative", height: 220, marginTop: 8}}>
@@ -256,8 +256,8 @@ const LOOKS: React.CSSProperties[] = [
   {color: "#ffb347", textShadow: "0 3px 0 #a0522d"}, {backgroundImage: "linear-gradient(0deg,#ff3d00,#ffd23f)", WebkitBackgroundClip: "text", color: "transparent"},
 ];
 // 10 карточек по краям кадра (лицо в центре не закрывают), каждая раз в 0,9 с меняет стиль: за 2 с проходят все 20.
-const CARD_POS: [number, number, number][] = [[200, 330, 26], [880, 320, -26], [170, 560, 30], [910, 560, -30], [200, 790, 24], [880, 790, -24],
-  [220, 1420, 20], [860, 1420, -20], [240, 1640, 16], [840, 1640, -16]];
+const CARD_POS: [number, number, number][] = [[210, 385, 26], [790, 385, -26], [210, 610, 30], [790, 610, -30], [210, 835, 24], [790, 835, -24],
+  [210, 1060, 20], [710, 1060, -20], [210, 1285, 16], [710, 1285, -16]]; // всё внутри безопасной зоны
 export const SubtitleCards: React.FC<{T: number; a: number; b: number; word: string}> = ({T, a, b, word}) => {
   if (T < a - 0.05 || T > b + 0.2) return null;
   const o = on(T, a, b, 0.1, 0.25);
@@ -267,12 +267,12 @@ export const SubtitleCards: React.FC<{T: number; a: number; b: number; word: str
         const p = pop(T, a + 0.05 + i * 0.06, 12);
         const st = (i + Math.floor((T - a) / 0.9) * 10) % 20;
         return (
-          <div key={i} style={{position: "absolute", left: cx - 150, top: cy - 75 + Math.sin(T * 1.6 + i) * 8, width: 300, height: 150, borderRadius: 20,
+          <div key={i} style={{position: "absolute", left: cx - 130, top: cy - 75 + Math.sin(T * 1.6 + i) * 8, width: 260, height: 150, borderRadius: 20,
             background: "linear-gradient(160deg, rgba(60,56,80,0.85), rgba(18,16,30,0.88))", border: "1px solid rgba(255,255,255,0.22)",
             transform: `rotateY(${ry * p}deg) scale(${0.4 + 0.6 * p})`, opacity: Math.min(1, p * 1.6)}}>
             <div style={{position: "absolute", left: 16, top: 12, fontFamily: FONT, fontWeight: 700, fontSize: 18, color: "rgba(255,255,255,0.6)"}}>{String(st + 1).padStart(2, "0")} · {STYLES[st]}</div>
             <div style={{position: "absolute", left: 0, right: 0, top: 54, textAlign: "center"}}>
-              <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 46, display: "inline-block", ...LOOKS[st]}}>{word}</span>
+              <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 42, display: "inline-block", ...LOOKS[st]}}>{word}</span>
             </div>
           </div>
         );
